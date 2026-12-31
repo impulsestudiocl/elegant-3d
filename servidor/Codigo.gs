@@ -108,7 +108,7 @@ function vuelta(u) { const pag = ajustes()['página'].replace(/[^/]*$/, ''); ret
 function confirmar(d) {
   const F = filas('Pedidos'), p = F.find(q => d.token ? q.token && q.token === String(d.token) : q['código'] === String(d.orden || '')); if (!p) throw new Aviso('No encontré ese pago. Si te cobraron, escríbenos y lo revisamos.', 'perdida');
   if (p.pagado) return { pedido: publico(p), aprobado: true }; if (p.estado !== 'por pagar') return { pedido: publico(p), aprobado: false };
-  const cosas = JSON.parse(p.cosas || '[]'); let r = null; if (d.token) { try { r = webpay('PUT', `/${encodeURIComponent(p.token)}`); } catch (e) { console.error('No se pudo confirmar', e); r = estadoWebpay(p.token); } }
+  const cosas = JSON.parse(p.cosas || '[]'); let r = null; if (d.token) { try { r = webpay('PUT', `/${encodeURIComponent(p.token)}`, {}); } catch (e) { console.error('No se pudo confirmar', e); r = estadoWebpay(p.token); } }
   const bien = !!r && r.response_code === 0 && r.status === 'AUTHORIZED' && +r.amount === +p.total && r.buy_order === p['código'];
   if (!bien) { mueveStock(cosas, 1); const n = cambia('Pedidos', p['código'], { estado: 'anulado', cambiado: ahora() }); return { pedido: publico(n), aprobado: false }; }
   const n = cambia('Pedidos', p['código'], { estado: 'recibido', pagado: 'sí', 'autorización': `${r.authorization_code || ''} ${r.payment_type_code || ''} ${r.card_detail ? 'tarjeta terminada en ' + r.card_detail.card_number : ''}`.trim(), cambiado: ahora() }); avisaNuevo(n); return { pedido: publico(n), aprobado: true };

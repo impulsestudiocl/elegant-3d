@@ -70,7 +70,10 @@ Si dejan el stock vacío, la página no limita cuántos se venden. Para piezas �
 
 Con `webpay` en `prueba` se abre la página de pruebas de Transbank, que no cobra. Las tarjetas de prueba están en <https://www.transbankdevelopers.cl/documentacion/como_empezar#tarjetas-de-prueba>.
 
+Esta es la primera vez que la página habla con Transbank de verdad: antes se probó con un banco de mentira y se comparó con el paquete oficial de Transbank, así que no te saltes ningún paso.
+
 - [ ] Compra algo desde tu celular, con tu correo, y paga con una tarjeta de prueba.
+- [ ] Si dice "Webpay no respondió", en Apps Script abre **Ejecuciones** (menú de la izquierda): ahí sale el error de Transbank. Mientras se arregla, pon `webpay` en `no` y la tienda sigue recibiendo reservas.
 - [ ] A la tienda le llega "Venta pagada" y a ti el comprobante. Revisa también la carpeta de spam.
 - [ ] Repite y anula el pago: la página dice que no se cobró nada.
 - [ ] En el panel, pasa el pedido a "Preparando" y a "Listo". Te llega un correo por cada cambio.
