@@ -2,7 +2,6 @@
 // Solo dibuja cuando algo cambia: mientras nadie lo toca no gasta nada.
 import * as T from './three.module.min.js';
 import { COMUN, pieza, punteros, traeLuz } from './materia.js';
-import { PRODUCTOS } from './datos.js';
 const G = Math.PI / 180, U = 1 / 4.4, PISO = .66, TAN = .18; // TAN: media altura de la foto vista por el lente de 100 mm
 // exposición, color y hacia dónde cae la sombra en cada mundo (medido contra las fotos)
 export const LUCES = { grafito: [1.04, 1.05], noche: [1.06, 1.08], vino: [1.08, 1.08], miel: [1.08, 1.05], botella: [1.08, 1.06], crema: [1.05, 1.05] };
@@ -28,13 +27,13 @@ const pant = {}; function pantalla(tipo) {
   else { F(92, [40, 132]); if (h1) digito(x, h1, 210, 70, 48, 116, 16); digito(x, h2, 280, 70, 48, 116, 16); x.fillRect(346, 100, 13, 14); x.fillRect(343, 146, 13, 14); digito(x, m1, 376, 70, 48, 116, 16); digito(x, m2, 446, 70, 48, 116, 16); }
   p.t.needsUpdate = true; return p.t;
 }
-/** trae un producto con su color, en la misma pose y tamaño que en la foto */
-export function trae(id, color = 0) {
-  const k = `${id}/${color}`; if (hechas.has(k)) return hechas.get(k); const p = PRODUCTOS.find(q => q.id === id), c = p.colores[color] || p.colores[0];
+/** trae un modelo en su pose de foto. s: la ficha 3D del producto (js/modelos3d.js). Sin pal, usa los materiales que vienen en el modelo */
+export function trae(s) {
+  const k = s.clave; if (hechas.has(k)) return hechas.get(k); const p = { esc: [.6, .6], incl: 0, ladeo: 0, ...s };
   const h = (async () => {
-    motor(); const [o, luz] = await Promise.all([pieza(p.modelo, { pal: c.pal, esfera: c.esfera, rd: p.rd, pun: p.pun, esc: p.esc || [.6, .6], lcdT: p.lcdT, estudio: true }), luzDe(p.mundo)]), pos = o.m.geometry.attributes.position, m = new T.Matrix4().makeRotationY(p.giro * G).multiply(new T.Matrix4().makeRotationX(-p.incl * G)).multiply(new T.Matrix4().makeRotationZ(p.ladeo * G)), v = new T.Vector3(), a = new T.Vector3(1e9, 1e9, 1e9), b = a.clone().negate();
+    motor(); const [o, luz] = await Promise.all([pieza(p.modelo, { pal: p.pal, esfera: p.esfera, rd: p.rd, pun: p.pun, esc: p.esc, lcdT: p.lcdT, estudio: true }), luzDe(p.mundo)]), pos = o.m.geometry.attributes.position, m = new T.Matrix4().makeRotationY(p.giro * G).multiply(new T.Matrix4().makeRotationX(-p.incl * G)).multiply(new T.Matrix4().makeRotationZ(p.ladeo * G)), v = new T.Vector3(), a = new T.Vector3(1e9, 1e9, 1e9), b = a.clone().negate();
     for (let i = 0; i < pos.count; i += 2) { v.fromBufferAttribute(pos, i).applyMatrix4(m); a.min(v); b.max(v); }
-    const e = Math.min(p.alto / (b.y - a.y), p.ancho / (b.x - a.x)) * U; o.base = new T.Matrix4().makeTranslation(-e * (a.x + b.x) / 2, -e * a.y, -e * (a.z + b.z) / 2).multiply(new T.Matrix4().makeScale(e, e, e)).multiply(m); o.p = p; o.luz = luz; o.g.matrixAutoUpdate = false; o.lcd = p.lcd; return o;
+    const e = Math.min(p.alto / (b.y - a.y), p.ancho / (b.x - a.x)) * U; o.base = new T.Matrix4().makeTranslation(-e * (a.x + b.x) / 2, -e * a.y, -e * (a.z + b.z) / 2).multiply(new T.Matrix4().makeScale(e, e, e)).multiply(m); p.pun ||= o.pun; o.p = p; o.luz = luz; o.g.matrixAutoUpdate = false; o.lcd = p.lcd; return o;
   })(); hechas.set(k, h); h.catch(() => hechas.delete(k)); return h;
 }
 const giraY = new T.Matrix4();
@@ -44,7 +43,7 @@ const giraY = new T.Matrix4();
 function pinta(o, { w, h, f, cx, cy, giro = 0, t = hora(), destino = null }) {
   const r = R, [ex, sa] = LUCES[o.p.mundo]; COMUN.tLuzA.value = COMUN.tLuzB.value = o.luz; COMUN.uMez.value = 0; COMUN.uExp.value = ex; COMUN.uSat.value = sa; COMUN.uSol.value.set(.14, .22); COMUN.uEspejo.value = 0;
   cam.fov = 2 * Math.atan(TAN * h / f) / G; cam.aspect = w / h; cam.setViewOffset(w, h, w / 2 - cx, h / 2 - cy, w, h); cam.updateMatrixWorld();
-  o.g.matrix.multiplyMatrices(giraY.makeRotationY(giro), o.base); o.g.matrixWorldNeedsUpdate = true; if (o.p.pun && !o.p.fijo) punteros(o.u, t.h, t.s); if (o.lcd) o.u.tPan.value = pantalla(o.lcd);
+  o.g.matrix.multiplyMatrices(giraY.makeRotationY(giro), o.base); o.g.matrixWorldNeedsUpdate = true; if (o.p.pun) punteros(o.u, t.h, t.s); if (o.lcd) o.u.tPan.value = pantalla(o.lcd);
   r.esc.clear(); r.esc.add(o.g); const rad = 1.1, mat = o.m.material; COMUN.uLug.value.set(0, 0, rad, 0); r.setRenderTarget(r.somRT); r.clear(); o.m.material = o.sombra; if (o.c) o.c.visible = false; r.render(r.esc, r.nivel); o.m.material = mat; if (o.c) o.c.visible = true;
   r.setRenderTarget(destino); r.clear(); r.piso.scale.set(rad, 1, rad); r.piso.updateMatrixWorld(); r.render(r.escP, cam); r.clearDepth(); r.render(r.esc, cam); r.setRenderTarget(null); r.esc.clear();
 }
@@ -54,11 +53,3 @@ const usados = []; const usa = o => { const i = usados.indexOf(o); if (i === 0) 
 export function dibuja(o, op) { usa(o); if (max[0] !== op.w || max[1] !== op.h) { max = [op.w, op.h]; R.setSize(op.w, op.h, false); } pinta(o, op); }
 /** deja listos los materiales para que el primer giro no se trabe */
 export async function calienta(o) { motor(); R.esc.add(o.g); await R.compileAsync(R.esc, cam).catch(() => 0); R.esc.clear(); }
-// --- foto chica de un color que no está fotografiado, para la lista del estuche ---
-const minis = new Map(), QUIETA = { h: 10.155, s: 36 }; let turno = Promise.resolve();
-export function miniatura(id, color) {
-  const k = `${id}/${color}`; if (!minis.has(k)) minis.set(k, turno = turno.catch(() => 0).then(async () => {
-    const o = await trae(id, color), w = 192, h = 240, rt = new T.WebGLRenderTarget(w, h, { samples: 4, depthBuffer: true }), d = new Uint8Array(w * h * 4); pinta(o, { w, h, f: h, cx: w / 2, cy: h / 2, t: QUIETA, destino: rt }); await R.readRenderTargetPixelsAsync(rt, 0, 0, w, h, d); rt.dispose();
-    const c = document.createElement('canvas'), x = c.getContext('2d'), im = new ImageData(w, h); c.width = w; c.height = h; for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) { const a = ((h - 1 - y) * w + i) * 4, b = (y * w + i) * 4, q = d[a + 3] || 1; im.data[b] = Math.min(255, d[a] * 255 / q); im.data[b + 1] = Math.min(255, d[a + 1] * 255 / q); im.data[b + 2] = Math.min(255, d[a + 2] * 255 / q); im.data[b + 3] = d[a + 3]; } x.putImageData(im, 0, 0); return c.toDataURL('image/webp', .9);
-  })); return minis.get(k);
-}

@@ -1,0 +1,104 @@
+@font-face { font-family: Didona; src: url(../fonts/didona.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Trazo; src: url(../fonts/trazo.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Mano; src: url(../fonts/mano.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Hanken; src: url(../fonts/hanken.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --negro: #0c0806; --carbon: #15100c; --crema: #f1e7d6; --papel: #efebe4; --tinta: #1a120c; --oro: #e8b566; --oro-claro: #fbe3b0; --cuero: #5a2c17;
+  --metal: linear-gradient(102deg, #b9782b 0%, #f0c878 22%, #fff0c9 38%, #e2ac55 58%, #b87a2d 80%, #e9bd6c 100%);
+  --borde: clamp(18px, 4vw, 76px); --alto-nav: 76px; color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--negro); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { font: 400 1.0625rem/1.5 Hanken, system-ui, sans-serif; color: var(--crema); background: var(--negro); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+.sin-scroll { overflow: hidden; }
+img, canvas, svg { display: block; }
+img { max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-underline-offset: .22em; }
+ul, ol { list-style: none; padding: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--oro-claro); outline-offset: 3px; border-radius: 3px; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.salta { position: fixed; left: 12px; top: -80px; z-index: 60; background: var(--crema); color: var(--tinta); padding: 12px 18px; border-radius: 4px; }
+.salta:focus { top: 12px; }
+
+/* El rótulo de la tienda: capitales altas y una palabra escrita encima, como en sus láminas */
+.c { font-family: Didona, 'Bodoni 72', Didot, serif; font-weight: 400; text-transform: uppercase; line-height: .84; }
+.t { font-family: Trazo, 'Snell Roundhand', cursive; font-weight: 400; color: var(--oro); line-height: 1; }
+.rotulo { position: relative; font-size: clamp(4.4rem, 11.5vw, 12.5rem); font-weight: 400; }
+.rotulo .c { display: block; }
+.rotulo .t { display: block; font-size: .80em; margin: -.50em 0 0 .62em; text-shadow: 0 .04em .10em rgba(0, 0, 0, .55); }
+
+/* Botones */
+.principal, .borde { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; border-radius: 4px; font-weight: 640; text-decoration: none; cursor: pointer; transition: filter .2s, background-color .2s, border-color .2s; }
+.principal { background: var(--metal); color: #22150a; box-shadow: inset 0 1px 0 rgba(255, 250, 230, .8), inset 0 -1px 0 rgba(90, 50, 10, .5), 0 10px 30px -12px rgba(0, 0, 0, .7); }
+.principal:hover { filter: brightness(1.09); }
+.borde { border: 1px solid rgba(251, 227, 176, .42); color: var(--crema); }
+.borde:hover { background: rgba(251, 227, 176, .10); border-color: rgba(251, 227, 176, .75); }
+.botones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Barra de arriba: vidrio oscuro */
+header { position: fixed; inset: 0 0 auto; z-index: 30; height: var(--alto-nav); display: grid; grid-template-columns: 1fr auto 1fr auto; align-items: center; padding: 0 var(--borde); background: linear-gradient(rgba(14, 9, 6, .94), rgba(14, 9, 6, .80)); border-bottom: 1px solid rgba(251, 227, 176, .15); }
+.marca { justify-self: start; }
+.marca img { width: 58px; height: 58px; border-radius: 50%; }
+header nav { display: flex; gap: clamp(20px, 2.6vw, 44px); }
+header nav a { text-decoration: none; font-weight: 520; padding: 12px 0; background: linear-gradient(var(--oro), var(--oro)) 0 calc(100% - 8px) / 0 1px no-repeat; transition: background-size .25s; }
+header nav a:hover { background-size: 100% 1px; }
+.boton-busca { justify-self: end; width: 46px; height: 46px; display: grid; place-items: center; margin-right: 6px; }
+.boton-estuche { justify-self: end; display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 6px 0 14px; font-weight: 560; }
+.boton-estuche span { padding-right: 8px; }
+.boton-estuche b { min-width: 26px; height: 26px; padding: 0 7px; border-radius: 13px; background: var(--metal); color: #22150a; font-weight: 720; font-size: .9rem; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+
+.boton-menu { display: none; width: 46px; height: 46px; place-content: center; gap: 8px; }
+.boton-menu i { width: 24px; height: 1.6px; background: currentColor; transition: transform .3s; }
+
+/* La etiqueta de la tienda: cartón oscuro con la marca y el precio escrito a mano */
+.etiqueta { --c: #17181d; display: inline-grid; grid-template-rows: auto auto; border: .16em solid var(--c); border-top: 0; background: #fff; color: #18223f; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .8); font: 700 1.5rem/1 Mano, cursive; text-align: center; min-width: 4.3em; }
+.etiqueta b { display: block; background: var(--c); color: var(--ct, #fff); font: 640 .44em/1 Didona, serif; letter-spacing: .04em; padding: .5em .7em .46em; white-space: nowrap; text-transform: uppercase; }
+.etiqueta span { padding: .16em .42em .2em; white-space: nowrap; rotate: -1.6deg; }
+.etiqueta small { font-size: .62em; margin-right: .25em; }
+
+/* Avisos */
+.fantasma { position: fixed; z-index: 60; object-fit: cover; border-radius: 6px; pointer-events: none; box-shadow: 0 30px 60px -16px #000; background: var(--m); }
+#aviso { position: fixed; z-index: 70; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); translate: -50% 20px; display: flex; align-items: center; gap: 18px; padding: 14px 22px; border-radius: 4px; background: var(--crema); color: var(--tinta); font-weight: 540; box-shadow: 0 18px 50px -10px rgba(0, 0, 0, .7); opacity: 0; visibility: hidden; transition: opacity .2s, translate .2s, visibility 0s .2s; width: max-content; max-width: calc(100vw - 28px); }
+#aviso.ve { opacity: 1; visibility: visible; translate: -50% 0; transition-delay: 0s; }
+#aviso button { min-height: 32px; font-weight: 700; color: #8a5413; text-decoration: underline; text-underline-offset: .25em; white-space: nowrap; }
+#estuche #aviso { position: absolute; bottom: 170px; }
+.sinjs { position: fixed; inset: auto 0 0; z-index: 80; background: var(--crema); color: var(--tinta); padding: 16px; text-align: center; }
+
+dialog { border: 0; padding: 0; color: var(--crema); max-width: none; max-height: none; }
+dialog::backdrop { background: rgba(8, 4, 2, .72); }
+.cerrar, .vuelve { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; flex: none; }
+.cerrar:hover, .vuelve:hover { background: rgba(251, 227, 176, .12); }
+.enlaces { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.enlaces :is(a, button) { min-height: 40px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: .28em; text-decoration-color: rgba(251, 227, 176, .5); }
+.enlaces :is(a, button):hover { text-decoration-color: currentColor; }
+footer { display: flex; align-items: flex-start; gap: 26px; padding: 44px var(--borde) 52px; background: var(--negro); color: #b9a88c; font-size: .98rem; }
+footer img { width: 92px; height: 92px; border-radius: 50%; }
+footer div { display: grid; gap: 8px; max-width: 78ch; }
+#pie-datos { color: var(--crema); font-size: 1.06rem; }
+#derechos { margin: auto; width: min(560px, 100vw - 24px); max-height: 88vh; overflow-y: auto; padding: 34px 30px 30px; border-radius: 6px; background: var(--papel); color: var(--tinta); }
+#derechos h2 { font: 400 2.5rem/1 Didona, serif; padding-right: 44px; margin-bottom: 18px; }
+#derechos h3 { margin: 16px 0 4px; font-size: 1.12rem; }
+#derechos .cerrar { position: absolute; right: 14px; top: 16px; } #derechos .cerrar:hover { background: rgba(26, 18, 12, .08); }
+#derechos .fuente { margin-top: 20px; font-size: .95rem; color: #5c4a3a; }
+
+@media (max-width: 819px), (max-aspect-ratio: 1/1) {
+  :root { --alto-nav: 64px; }
+  header { grid-template-columns: 1fr auto auto auto; gap: 2px; padding-right: 10px; }
+  .boton-busca { margin: 0; }
+  .marca img { width: 48px; height: 48px; }
+  .boton-menu { display: grid; }
+  .abierto .boton-menu i:first-child { transform: translateY(4.8px) rotate(45deg); }
+  .abierto .boton-menu i:last-child { transform: translateY(-4.8px) rotate(-45deg); }
+  header nav { position: absolute; inset: 100% 0 auto; height: calc(100vh - var(--alto-nav)); height: calc(100dvh - var(--alto-nav)); flex-direction: column; justify-content: center; align-items: center; gap: 4vh; background: radial-gradient(circle at 50% 40%, #4a2413, #1a0d07 70%); visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; }
+  header nav a { font: 400 3.6rem/1 Didona, serif; }
+  .abierto nav { visibility: visible; opacity: 1; }
+  .rotulo { font-size: min(24vw, calc(182vw / var(--letras, 8)), 9rem); }
+  .rotulo .t { font-size: .64em; margin: -.56em 0 0 .5em; white-space: nowrap; }
+  footer { flex-direction: column; }
+}
+@media (max-width: 480px) { .boton-estuche span { display: none; } .boton-estuche { padding: 0 8px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

@@ -4,57 +4,60 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Relojería Elegant, propuesta de página</title>
-<meta name="description" content="Relojería y joyería Elegant, desde 1980. Relojes, joyas, billeteras, carteras y murales, con taller propio en Maipú, San Javier y Valdivia.">
-<meta name="claude:search" content="Tienda online de una relojería y joyería chilena. En la portada un reloj con el logo de la tienda parte desarmado, se arma al bajar y su minutero abre la vitrina, donde se toca lo que gusta. Colección de 41 productos fotografiados en 3D que cobran vida al entrar, taller con la mesa del relojero, tres terminaciones y un estuche lateral que termina en un pedido escrito.">
+<meta name="description" content="Relojería y joyería Elegant, desde 1980 en Mall Pumay, Maipú. Catálogo en línea con 148 productos: Festina, Casio, Seiko, Citizen, Curren, joyas, correas y billeteras.">
+<meta name="claude:search" content="Tienda en línea de una relojería y joyería de Maipú. En la portada un reloj con el logo de la tienda se arma al bajar y su minutero abre la vitrina. Desde ahí se entra al catálogo completo: 148 productos con su foto real y su etiqueta de precio, con buscador y filtros por marca, precio y color. Cada ficha muestra la foto primero y el 3D si se quiere. Estuche de compra con retiro o envío, pago, seguimiento del pedido y panel para la tienda.">
 <meta name="theme-color" content="#0c0806">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Relojería y Joyería Elegant">
+<meta property="og:description" content="Relojes, joyas y taller propio en Maipú, desde 1980. Mira la vitrina y compra en línea.">
+<meta property="og:image" content="https://impulsestudiocl.github.io/elegant-3d/img/compartir.jpg">
 <link rel="icon" href="img/logo.webp">
 <link rel="preload" href="fonts/didona.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/trazo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/portada.css">
+<link rel="stylesheet" href="css/casa.css">
+<link rel="stylesheet" href="css/catalogo.css">
+<link rel="stylesheet" href="css/ficha.css">
+<link rel="stylesheet" href="css/estuche.css">
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
-<a class="salta" href="#coleccion">Ir a los productos</a>
+<a class="salta" href="#catalogo">Ir al catálogo</a>
 <header>
   <a class="marca" href="#inicio" aria-label="Relojería Elegant, volver al inicio"><img src="img/logo.webp" width="96" height="96" alt=""></a>
-  <nav id="menu" aria-label="Principal"><a href="#coleccion" data-tipo="todo">Colección</a><a href="#coleccion" data-tipo="joyas">Joyería</a><a href="#taller">Taller</a><a href="#visita">Cómo llegar</a></nav>
+  <nav id="menu" aria-label="Principal"><a href="#catalogo">Catálogo</a><a href="#taller">Taller</a><a href="#visita">Cómo llegar</a></nav>
+  <button type="button" class="boton-busca" aria-label="Buscar en el catálogo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   <button type="button" class="boton-estuche" data-abre><svg viewBox="0 0 26 22" width="24" height="20" aria-hidden="true"><path d="M2 9h22v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM4 9l2.4-7h13.2L22 9M10 13h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Mi estuche</span><b data-cuenta hidden>0</b></button>
   <button type="button" class="boton-menu" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
-<main>
+
+<main id="casa">
   <section id="inicio" aria-label="Relojería Elegant">
     <div class="escena">
       <div id="ventana" role="group" aria-label="La vitrina de la tienda">
         <div class="vidriera"><picture><source media="(max-aspect-ratio: 62/100)" srcset="img/vitrina-cel.webp"><img src="img/vitrina-pc.webp" alt="Vitrina de madera con busto de collares, relojes sobre cojines, relojes murales y carteras" decoding="async"></picture><div class="toques"></div></div>
-        <p class="toca">Toca lo que te guste</p>
+        <div class="al-pie"><p class="toca">Toca lo que te guste</p><a class="placa" href="#catalogo"><i></i><span>Ver el catálogo completo</span><small data-total>148 productos</small><i></i></a></div>
       </div>
-      <picture class="poster"><source media="(max-width: 819px), (max-aspect-ratio: 1/1)" srcset="img/portada-cel.webp"><img src="img/portada-pc.webp" alt="" fetchpriority="high"></picture>
-      <div class="lienzo"><canvas id="reloj" aria-hidden="true"></canvas></div>
-      <div class="portada">
-        <h1><span class="c" data-letra="r">El tiempo</span> <span class="t" data-letra="g">te queda bien</span></h1>
-        <p>Relojes, joyas y taller propio en Maipú. Desde 1980.</p>
-        <p class="botones"><a class="principal" href="#coleccion">Ver la colección</a><a class="borde" href="#taller">Servicio técnico y taller</a></p>
+      <div class="tapa">
+        <div class="rayos" aria-hidden="true"><img src="img/rayos-oro.webp" width="1600" height="1600" alt=""></div>
+        <p class="desde" aria-hidden="true"><span class="c">Desde</span><span class="c">1980</span></p>
+        <div class="portada">
+          <h1><span class="c">El tiempo</span> <span class="t">te queda bien</span></h1>
+          <p>Relojes, joyas y taller propio en Maipú. Desde 1980.</p>
+          <p class="botones"><a class="principal" href="#catalogo">Ver el catálogo</a><a class="borde" href="#taller">Servicio técnico y taller</a></p>
+        </div>
+        <picture class="reloj"><source media="(max-width: 819px) and (max-aspect-ratio: 5/4), (max-aspect-ratio: 1/1)" srcset="cuadros/oro-cel.webp"><img src="cuadros/oro-pc.webp" alt="" fetchpriority="high"></picture>
+        <canvas id="reloj" aria-hidden="true"></canvas>
+        <ol class="armado" aria-label="Lo que arreglamos en un reloj"></ol>
+        <div class="acabados" role="group" aria-label="Terminación del reloj"></div>
       </div>
-      <p class="desde" aria-hidden="true"><span class="c" data-letra="b">Desde</span><span class="c" data-letra="b">1980</span></p>
-      <ol class="armado" aria-label="Lo que arreglamos en un reloj"></ol>
-      <div class="acabados" role="group" aria-label="Terminación del reloj"></div>
     </div>
-  </section>
-
-  <section id="coleccion" aria-labelledby="t-coleccion">
-    <div class="cabeza">
-      <h2 id="t-coleccion" class="rotulo"><span class="c">Colección</span><span class="t">para elegir con calma</span></h2>
-      <p>Toca un producto y se despierta en 3D: lo giras, lo acercas y le cambias el color.</p>
-    </div>
-    <div class="filtros"><div id="tipos" role="group" aria-label="Tipo de producto"></div></div>
-    <div class="personalidad"><div id="estilos" role="group" aria-label="Elegir por personalidad" hidden></div><p id="frase" aria-live="polite" hidden></p></div>
-    <p class="solo-lector" id="cuantos" role="status"></p>
-    <ul id="lista"></ul>
-    <p class="ejemplo nota">Los precios son de ejemplo hasta que la tienda entregue los suyos. El de las correas sí es el que publicaron.</p>
   </section>
 
   <section id="taller" aria-labelledby="t-taller">
-    <div class="mesa"><img class="fondo" src="img/mesa-base.webp" alt="" loading="lazy" decoding="async"><img class="fondo otra" alt="" decoding="async"><div class="lienzo"></div></div>
+    <div class="mesa"><img class="fondo" src="img/mesa-base.webp" alt="" loading="lazy" decoding="async"><img class="fondo otra" alt="" decoding="async"><div class="sobre"><img src="cuadros/taller-nada.webp" alt="" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas></div></div>
     <div class="texto">
       <h2 id="t-taller" class="rotulo"><span class="c">Servicio</span><span class="t">de taller</span></h2>
       <ul id="servicios"></ul>
@@ -64,70 +67,80 @@
   <section id="visita" aria-labelledby="t-visita">
     <h2 id="t-visita" class="rotulo"><span class="c">Visítanos</span><span class="t">en Maipú</span></h2>
     <div class="texto">
-      <p>Mall Pumay, local 1901. Desde el metro llegas caminando.</p>
-      <ol class="ruta"><li>Baja en la estación Plaza de Maipú.</li><li>Camina derecho hacia el Templo de Maipú, hasta la entrada de Mall Pumay.</li><li>Entra y sigue derecho hasta encontrar el local.</li></ol>
-      <p class="botones"><a class="principal" href="https://www.google.com/maps/search/?api=1&amp;query=Mall+Pumay+Maip%C3%BA" target="_blank" rel="noopener">Abrir el mapa</a><a class="borde" href="https://www.instagram.com/relojeriaelegant.cl/" target="_blank" rel="noopener">Escribir por Instagram</a></p>
+      <p id="direccion"></p>
+      <ol class="ruta"></ol>
+      <p class="botones"><a class="principal" id="mapa" target="_blank" rel="noopener">Abrir el mapa</a><a class="borde" data-whatsapp="Hola, los vi en la página y tengo una consulta." target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
       <p class="otras">También hay tiendas en San Javier y Valdivia.</p>
     </div>
   </section>
 </main>
+
+<main id="catalogo" aria-labelledby="t-catalogo" hidden>
+  <div class="mostrador">
+    <a class="volver" href="#vitrina"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver a la vitrina</a>
+    <h1 id="t-catalogo" class="rotulo"><span class="c">Catálogo</span><span class="t">de la vitrina</span></h1>
+    <form id="buscador" role="search"><label class="solo-lector" for="busca">Buscar en el catálogo</label><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="search" id="busca" placeholder="Marca, color o material" autocomplete="off" enterkeyhint="search"></form>
+  </div>
+  <div id="tipos" role="group" aria-label="Tipo de producto"></div>
+  <div class="salon">
+    <form id="filtros" aria-label="Filtros">
+      <div class="alto"><h2>Filtrar</h2><button type="button" class="cerrar" data-filtros aria-label="Cerrar los filtros"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+      <label class="interruptor"><input type="checkbox" name="compra"><span>Se compra en línea</span></label>
+      <fieldset><legend>Precio</legend><div class="opciones-f" id="f-precio"></div></fieldset>
+      <fieldset><legend>Marca</legend><div class="opciones-f" id="f-marca"></div></fieldset>
+      <fieldset><legend>Color</legend><div class="colores" id="f-tono"></div></fieldset>
+      <div class="pie-filtros"><button type="button" class="borde" id="limpia">Quitar filtros</button><button type="button" class="principal" data-filtros id="aplica">Ver productos</button></div>
+    </form>
+    <div class="repisas">
+      <div class="orden"><p id="cuantos" role="status"></p><button type="button" class="borde" data-filtros id="abre-filtros">Filtrar<b hidden></b></button><label>Ordenar<select id="orden"><option value="">Recomendados</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option><option value="nuevo">Vistos hace poco</option></select></label></div>
+      <ul id="lista"></ul>
+      <div id="sin-nada" hidden><p class="t">Nada por aquí</p><p>Prueba con menos filtros, o pregúntanos: en la tienda hay más de lo que cabe en la página.</p><p class="botones"><button type="button" class="borde" id="limpia-2">Quitar filtros</button><a class="principal" data-whatsapp="Hola, busco algo que no encontré en la página: " target="_blank" rel="noopener">Preguntar por WhatsApp</a></p></div>
+      <p class="nota">Las fotos son de la tienda. El precio es el de la etiqueta que se ve en cada foto; al comprar, la tienda confirma precio y stock.</p>
+    </div>
+  </div>
+</main>
+
 <footer>
   <img src="img/logo.webp" width="120" height="120" alt="Elegant, relojería y joyería, desde 1980" loading="lazy">
-  <p>Propuesta de diseño de Impulse Studio. Todavía no es el sitio oficial de la relojería. Las imágenes son recreaciones en 3D: el producto real puede variar.</p>
+  <div><p id="pie-datos"></p><p class="enlaces"><a href="#pedido">Ver mi pedido</a><button type="button" data-derechos>Cambios, retracto y garantía</button><a href="panel.html">Panel de la tienda</a></p><p>Propuesta de diseño de Impulse Studio. Todavía no es el sitio oficial de la relojería. Las marcas pertenecen a sus dueños y los modelos 3D son una representación: el producto real es el de la foto.</p></div>
 </footer>
 
-<dialog id="ver" aria-labelledby="t-ver">
-  <div class="escena">
-    <div class="capas"><img class="set" alt=""><img class="foto" alt=""></div>
-    <canvas aria-hidden="true"></canvas>
-    <div class="mano" tabindex="0" role="img" aria-label="Producto en 3D. Usa las flechas izquierda y derecha para girarlo"></div>
+<dialog id="ficha" aria-labelledby="t-ficha">
+  <div class="escenario">
+    <div class="foto-real"><img class="velo" alt="" aria-hidden="true"><img class="foto" alt=""></div>
+    <div class="tres"><div class="capas"><img class="set" alt=""></div><canvas aria-hidden="true"></canvas></div>
+    <i class="aguja" aria-hidden="true"></i>
+    <div class="mano" tabindex="0" role="img"></div>
+    <div class="miniaturas"></div>
     <p class="pista" aria-hidden="true"></p>
+    <div class="modo" role="group" aria-label="Cómo ver el producto"><button type="button" id="ver-foto" aria-pressed="true">Foto real</button><button type="button" id="ver-3d" aria-pressed="false">Ver en 3D</button></div>
     <button type="button" id="ant" class="flecha" aria-label="Producto anterior"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button type="button" id="sig" class="flecha" aria-label="Producto siguiente"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button type="button" id="lupa" aria-pressed="false">Ver de cerca</button>
   </div>
   <div class="panel">
-    <h2 id="t-ver" tabindex="-1" autofocus></h2>
-    <p class="cuesta"><span class="precio"></span> <small class="ejemplo">precio de ejemplo</small></p>
-    <p class="texto"></p>
-    <div class="fila"><div id="acabados" role="group" aria-label="Terminación"></div><span id="acabado" aria-live="polite"></span></div>
-    <button type="button" id="guardar" class="principal">Agregar a mi estuche</button>
-    <p class="ajuste">Al retirarlo te ajustamos la correa a tu muñeca.</p>
-    <div class="otros"><h3></h3><ul></ul></div>
+    <p class="de-marca"></p>
+    <h2 id="t-ficha" tabindex="-1" autofocus></h2>
+    <div class="precio"><span class="etiqueta"></span><p class="visto"></p></div>
+    <div class="compra"><button type="button" class="principal" id="comprar">Comprar ahora</button><button type="button" class="borde" id="guardar">Agregar a mi estuche</button><a class="principal" id="preguntar" target="_blank" rel="noopener">Preguntar precio por WhatsApp</a></div>
+    <dl></dl>
+    <ul class="promesas"></ul>
+    <p class="enlaces"><a id="post" target="_blank" rel="noopener">Ver la publicación</a><a id="consulta" target="_blank" rel="noopener">Consultar por WhatsApp</a><button type="button" id="comparte">Copiar enlace</button></p>
+    <div class="otros"><h3>En la misma repisa</h3><ul></ul></div>
   </div>
   <button type="button" class="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 </dialog>
 
-<dialog id="estuche" aria-label="Mi estuche" data-paso="caja">
-  <div class="cinta">
-    <section id="paso-caja" class="hoja forro">
-      <div class="alto"><h2 tabindex="-1">Mi estuche</h2><button type="button" class="cerrar" data-cierra aria-label="Cerrar mi estuche"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
-      <div class="rueda-hoja">
-        <div class="vacio"><p class="t">Aún está vacío</p><p>Elige un producto de la colección o un servicio del taller.</p><button type="button" class="borde" data-cierra>Seguir mirando</button></div>
-        <ul id="lineas-pedido"></ul>
-        <button type="button" id="vaciar">Vaciar el estuche</button>
-      </div>
-      <div class="cierre"><p class="si-cosas"><span>Subtotal<small class="ejemplo">con precios de ejemplo</small></span><span class="ruedas" role="img"></span></p><p class="si-taller">El trabajo del taller se cotiza al ver tu pieza.</p><button type="button" id="seguir" class="principal">Finalizar compra</button></div>
-    </section>
-    <form id="pedido" class="hoja papel" novalidate>
-      <div class="alto"><button type="button" class="vuelve" data-volver="caja" aria-label="Volver al estuche"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 tabindex="-1">Tu retiro</h2><button type="button" class="cerrar" data-cierra aria-label="Cerrar mi estuche"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
-      <div class="rueda-hoja">
-        <fieldset><legend>¿En qué tienda?</legend><div id="sucursales" class="opciones"></div></fieldset>
-        <fieldset><legend>¿Qué día y a qué hora pasas?</legend><div id="dias" class="opciones"></div>
-          <div class="reloj-hora"><button type="button" id="menos-hora" aria-label="Media hora antes">−</button><div id="hora-retiro" role="slider" tabindex="0" aria-label="Hora de retiro, mueve los punteros"><i></i><i></i></div><button type="button" id="mas-hora" aria-label="Media hora después">+</button><p><output id="hora-texto"></output><span>Mueve los punteros. La tienda te confirma el horario.</span></p></div></fieldset>
-        <fieldset class="si-cosas"><label class="marca-ok"><input type="checkbox" id="regala">Es un regalo</label><div id="dedicatoria" hidden><label for="dedica">Dedicatoria para la tarjeta</label><textarea id="dedica" maxlength="90" rows="2"></textarea><p id="carta" class="t" aria-hidden="true"></p></div></fieldset>
-        <fieldset><label for="nombre">¿A nombre de quién?</label><input id="nombre" autocomplete="name" maxlength="60" aria-describedby="falta"><p id="falta" hidden>Escribe tu nombre para que sepan quién retira.</p></fieldset>
-      </div>
-      <div class="cierre"><p class="si-cosas"><span>Total<small>lo pagas en la tienda</small></span><span class="ruedas" role="img"></span></p><button class="principal">Enviar el pedido</button></div>
-    </form>
-    <section id="listo" class="hoja papel">
-      <div class="alto"><button type="button" class="vuelve" data-volver="retiro" aria-label="Cambiar algo del pedido"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 tabindex="-1">Casi listo</h2><button type="button" class="cerrar" data-cierra aria-label="Cerrar mi estuche"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
-      <div class="rueda-hoja"><p id="como"></p><pre id="texto-pedido"></pre></div>
-      <div class="cierre"><a id="ir" class="principal" target="_blank" rel="noopener" href="https://www.instagram.com/relojeriaelegant.cl/">Abrir Instagram</a><button type="button" id="copiar" class="borde">Copiar de nuevo</button></div>
-    </section>
-  </div>
+<dialog id="estuche" aria-label="Mi estuche"></dialog>
+
+<dialog id="derechos" aria-labelledby="t-derechos">
+  <button type="button" class="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <h2 id="t-derechos">Cambios, retracto y garantía</h2>
+  <h3>Te puedes arrepentir</h3><p>En una compra en línea tienes 10 días desde que recibes el producto para devolverlo y recuperar tu dinero. Devuélvelo en buen estado, con su caja y sus etiquetas.</p>
+  <h3>Si sale con una falla</h3><p>La garantía legal dura 6 meses. Tú eliges: cambio, reparación gratis o devolución del dinero.</p>
+  <h3>Para hacerlo valer</h3><p>Guarda tu boleta y tu número de pedido, y escríbenos o pasa por la tienda.</p>
+  <p class="fuente">Son los plazos de la Ley del Consumidor. <a href="https://www.sernac.cl/portal/604/w3-propertyvalue-20982.html" target="_blank" rel="noopener">Más en SERNAC</a>.</p>
 </dialog>
 <p id="aviso" role="status"></p>
-<noscript><p class="sinjs">Esta página necesita JavaScript para la colección y el estuche. También puedes escribir por <a href="https://www.instagram.com/relojeriaelegant.cl/">Instagram</a>.</p></noscript>
+<noscript><p class="sinjs">Esta página necesita JavaScript para el catálogo y el estuche. También puedes escribir por <a href="https://wa.me/56948482156">WhatsApp</a>.</p></noscript>
 </body>
 </html>
